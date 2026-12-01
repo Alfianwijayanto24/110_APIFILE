@@ -1,13 +1,9 @@
 module.exports = (sequelize, DataTypes) => {
-    const Komik = sequelize.define('Komik', {
+    const Komik = sequelize.define("Komik", {
         id: {
             type: DataTypes.INTEGER,
-            autoIncrement: true,
-            primaryKey: true
-        },
-        title: {
-            type: DataTypes.STRING,
-            allowNull: false
+            primaryKey: true,
+            autoIncrement: true
         },
         judul: {
             type: DataTypes.STRING,
@@ -18,35 +14,35 @@ module.exports = (sequelize, DataTypes) => {
             allowNull: false
         },
         tahun_terbit: {
+            type: DataTypes.INTEGER,
+            allowNull: false
+        },
+        gambar: {
             type: DataTypes.STRING,
             allowNull: true
         },
         penulis_id: {
-            type: DataTypes.STRING,
-            allowNull: false  ,   
-            
-            
-        },
-        {
-            tableName: 'komiks',
-            timestamps: true
+            type: DataTypes.INTEGER,
+            allowNull: false
         }
+    }, {
+        tableName: "komik",
+        timestamps: true
     });
-    komik.associate = (models) => {
-        komik.belongsToMany(models.penulis, {
-            foreignKey: 'penulis_id',
-            as: 'penulis'
+
+    Komik.associate = (models) => {
+        Komik.belongsTo(models.Penulis, {
+            foreignKey: "penulis_id",
+            as: "penulis"
         });
-        komik.belongsToMany(models.Genre, {
-            through: 'Komik_genre',
-            foreignKey: 'komik_id',
-            otherKey: 'genre_id',
-            as: 'genres'
+
+        Komik.belongsToMany(models.Genre, {
+            through: "komik_genre",
+            foreignKey: "komik_id",
+            otherKey: "genre_id",
+            as: "genre"
         });
     };
+
     return Komik;
-
-}  
-
-
-   
+};
